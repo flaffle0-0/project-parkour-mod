@@ -9,8 +9,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
+      - run: unzip -o parkour-mod-26.3*.zip -d mod
       - run: sh gradlew build
+        working-directory: mod
       - uses: actions/upload-artifact@v4
         with:
           name: parkour-mod
-          path: build/libs/*.jar
+          path: mod/build/libs/*.jar
